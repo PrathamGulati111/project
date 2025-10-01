@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>✨ Happy Birthday — Surprise ✨</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&family=Playfair+Display:wght@600;700;900&family=Pacifico&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Splash (5-second cinematic countdown) -->
+  <div id="splash" aria-hidden="false">
+    <div id="splash-inner">
+      <div class="get-ready">✨ <span class="gr-text">Get Ready</span> ✨</div>
+      <div id="splash-number" aria-live="polite">5</div>
+      <div class="splash-sub">The celebration begins very soon...</div>
+    </div>
+  </div>
+
+  <!-- Main / Home -->
+  <main id="app" class="hidden" aria-hidden="true">
+    <!-- background subtle canvas -->
+    <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- photo frame bottom-center (IMPROVED) -->
+    <aside id="photoFrame"  class="photo-frame center-photo" aria-hidden="false">
+      <img id="birthdayPhoto" src="birthday-person.jpg" alt="Birthday person photo (replace with real photo)" />
+    </aside>
+
+    <!-- header -->
+    <header class="hero">
+      <div id="hb-wrap" class="hb-wrap">
+        <!-- black heart on left (system emoji) -->
+        <span class="lead-emoji black-heart">🖤</span>
+
+        <!-- Happy Birthday with highlighted words (IMPROVED) -->
+        <h1 id="happyText" class="happy-text fancy-happy-text" aria-live="polite">
+          <span class="happy-word fav-emoji">Happy</span>
+          <span class="space"></span>
+          <span class="birthday-word evil-eye">Birthday</span>
+          <span class="ghost-emoji" style="font-size:2.2rem; margin-left:10px;">👻🎂</span>
+        </h1>
+
+        <!-- trail emoji (small, neutral) -->
+        <span class="trail-emoji">👻</span>
+      </div>
+
+      <!-- floating emojis area (used only for subtle floaters) -->
+      <div id="floatingEmojis" class="floating-emojis" aria-hidden="true"></div>
+    </header>
+
+    <!-- countdown -->
+    <section class="countdown-wrap" aria-label="Birthday countdown">
+      <div class="count-card">
+        <div class="count-title">🎂 Birthday Countdown</div>
+        <div class="count-grid">
+          <div class="count-item"><div id="cd-days" class="count-num">00</div><div class="count-label">Days</div></div>
+          <div class="count-item"><div id="cd-hours" class="count-num">00</div><div class="count-label">Hours</div></div>
+          <div class="count-item"><div id="cd-mins" class="count-num">00</div><div class="count-label">Minutes</div></div>
+          <div class="count-item"><div id="cd-secs" class="count-num">00</div><div class="count-label">Seconds</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- cake area -->
+    <section class="stage">
+      <div id="cakeWrap" class="cake-wrap" aria-hidden="false">
+        <div class="cake">
+          <!-- reverse pyramid: layer1 = top smallest, layer2 = mid, layer3 = bottom largest -->
+          <div class="cake-layer layer1" data-layer="1"></div>
+          <div class="cake-layer layer2" data-layer="2"></div>
+          <div class="cake-layer layer3" data-layer="3"></div>
+
+          <!-- center candle -->
+          <div class="candle-wrap" aria-hidden="true">
+            <div class="candle">
+              <div class="flame"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cake-controls">
+          <div class="controls-frame">
+            <button id="cutCakeBtn" class="btn primary">🎂 Cut Cake</button>
+            <button id="surpriseBtn" class="btn">🎁 Surprise</button>
+           
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section class="glass-card">
+      <div class="section-title">📸 Memories</div>
+      <div class="memories-grid">
+        <img src="mem1.jpg" alt="Memory 1">
+        <img src="mem2.jpg" alt="Memory 2">
+        <img src="mem3.jpg" alt="Memory 3">
+        <img src="mem4.jpg" alt="Memory 4">
+        <!-- Add more images as needed -->
+      </div>
+    </section>
+
+    <!-- Message/Testimonial Section -->
+    <section class="glass-card">
+      <div class="section-title">💌 Special Message</div>
+      <div class="message-card">
+        Wishing you a day filled with love, laughter, and unforgettable moments! May your year ahead be as amazing as you are. Happy Birthday! 🎉🖤👀👻
+      </div>
+    </section>
+
+    <!-- overlay canvases -->
+    <canvas id="fireCanvas" class="overlay-canvas" aria-hidden="true"></canvas>
+    <canvas id="confettiCanvas" class="overlay-canvas" aria-hidden="true"></canvas>
+
+    <!-- surprise video modal -->
+    <div id="videoModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-inner">
+        <button id="closeVideo" class="modal-close" aria-label="Close">&times;</button>
+        <video id="surpriseVideo" controls preload="metadata" src="image.jpg" style="width:100%;max-height:150vh;border-radius:8px"></video>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Made with 🖤  &mdash;  |
+    <a href="https://github.com/" target="_blank">GitHub</a>
+  </footer>
+
+  <!-- include confetti lib (optional but handy) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
